@@ -45,7 +45,8 @@ a.card:active {
   transform: scale(0.99);
 }
 
-.arrow-link:hover svg {
+.arrow-link:hover svg,
+a.card:hover .arrow-link svg {
   transform: translateX(3px);
 }
 
@@ -109,6 +110,21 @@ a.card:active {
   height: auto;
 }
 
+/* Logo strip: slides half its width (one full set of cards), then repeats. Pauses on hover. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee__track {
+  animation: marquee 35s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
 /* Page entrance: the top section fades up when a page opens */
 @keyframes rise {
   from {
@@ -135,6 +151,11 @@ main > .section:first-child > .wrap {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* the logo strip stops moving, so let it be scrolled by hand */
+  .marquee {
+    overflow-x: auto;
   }
 
   *,

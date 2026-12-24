@@ -31,10 +31,15 @@ a.card:hover {
   hyphens: manual;
 }
 
-.treatment-card svg {
+.treatment-card > svg {
   width: 1.75rem;
   height: 1.75rem;
   color: var(--color-accent);
+}
+
+.treatment-card .arrow-link {
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
 .quote {
@@ -54,6 +59,44 @@ a.card:hover {
   color: var(--heading);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* Sideways-scrolling strip of logo cards (see Marquee.tsx) */
+.marquee {
+  overflow: hidden;
+  /* fade the strip out at both ends instead of chopping it off */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 9rem;
+  margin-right: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.logo-card__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.5rem;
+  background: var(--placeholder-bg);
+  font-size: 0.75rem;
 }
 
 /* Media */

@@ -1,4 +1,5 @@
 import { PhoneLink } from "@/components/ClinicInfo";
+import { Marquee } from "@/components/Marquee";
 import { TestimonialCard } from "@/components/TestimonialCard";
 import { TreatmentCard } from "@/components/TreatmentCard";
 import { ArrowLink, Band, BookButton, Placeholder, Section, SectionHeader } from "@/components/ui";
@@ -19,7 +20,7 @@ export default function Home() {
             <p className="eyebrow">{site.location}</p>
             <h1 className="title-page">Physiotherapy and Sports Injury Clinic</h1>
             <p className="lead">{welcome}</p>
-            <div className="actions">
+            <div className="actions actions--stacked">
               <BookButton label="Book Appointment" />
               <PhoneLink prefix="Tel: " />
             </div>
@@ -29,18 +30,14 @@ export default function Home() {
       </Section>
 
       <Section band>
-        <div className="row">
+        <div className="stack">
           <h2 className="title-card">We are recognized by medical insurance companies</h2>
-          <ul className="chip-list">
-            {site.insurers.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
+          <Marquee items={site.insurers} />
         </div>
       </Section>
 
       <Band tone="plain" eyebrow="Home visits" title={homeCare.title} text={homeCare.summary}>
-        <ArrowLink href={`/treatments/${homeCare.slug}`}>Read More</ArrowLink>
+        <ArrowLink href={`/treatments/#${homeCare.slug}`}>Read More</ArrowLink>
       </Band>
 
       <Section tone="muted">
@@ -56,7 +53,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section>
+      <Section id="about">
         <div className="split">
           <div className="stack">
             <p className="eyebrow">About us</p>
