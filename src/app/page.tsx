@@ -99,10 +99,8 @@ export default function Home() {
         <div className="row">
           <h2 className="title-card">Our Partners</h2>
           <ul className="chip-list">
-            {partners.map((p) => (
-              <li key={p.name}>
-                <a href={p.href}>{p.name}</a>
-              </li>
+            {partners.map((name) => (
+              <li key={name}>{name}</li>
             ))}
           </ul>
         </div>
