@@ -135,41 +135,16 @@ a.card:hover {
   margin-top: 0.5rem;
 }
 
-/* Items separated by a line above: reasons, steps and information blocks */
-.feature-list li,
-.steps li,
-.info-grid section {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-.feature-list,
+/* Blocks of information separated by a line above */
 .info-grid {
   display: grid;
-  gap: 1.5rem;
-}
-
-.feature-list p,
-.steps p {
-  margin-top: 0.5rem;
-}
-
-.steps li {
-  padding-bottom: 1.25rem;
-}
-
-.info-grid {
   gap: 2rem 2.5rem;
 }
 
 .info-grid section {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
   scroll-margin-top: 6rem;
-}
-
-@media (min-width: 40rem) {
-  .feature-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (min-width: 48rem) {
@@ -224,63 +199,9 @@ a.card:hover {
   display: inline;
 }
 
-/* Team profiles */
-.profile-grid {
-  display: grid;
-  border-top: 1px solid var(--border);
-}
-
-.profile {
-  padding-block: 2rem;
-}
-
-.profile__head {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.profile__avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--color-muted);
-  color: var(--text-muted);
-}
-
-.profile__role {
-  color: var(--color-accent);
-  font-size: 0.875rem;
-}
-
-.profile__details {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.875rem;
-}
-
-@media (min-width: 48rem) {
-  .profile-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .profile:first-child {
-    padding-right: 2rem;
-  }
-
-  .profile + .profile {
-    padding-left: 2rem;
-    border-left: 1px solid var(--border);
-  }
-}
-
-/* Long-form text on treatment pages */
+/* Long-form text: treatment and team pages */
 .article {
+  max-width: 48rem;
   font-size: 1.125rem;
   line-height: 2rem;
 }
