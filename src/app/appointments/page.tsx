@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
-import { OpeningHours } from "@/components/ClinicInfo";
+import { Address, OpeningHours, Phones } from "@/components/ClinicInfo";
 import { BookingBand, PageHero, Section } from "@/components/ui";
-import { fees, info } from "@/content/appointments";
+import { fees, info, intro } from "@/content/appointments";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Appointments & fees" };
+export const metadata: Metadata = { title: "Appointments" };
 
 export default function Appointments() {
   return (
     <>
-      <PageHero
-        eyebrow="Appointments & fees"
-        title="Flexible appointments"
-        intro="We offer flexible appointments six days a week. You can refer yourself, with no doctor's referral needed."
-      />
+      <PageHero eyebrow="Flexible appointments" title="Appointments" intro={intro} />
       <Section>
         <div className="split split--aside-main">
-          <section className="card card--muted stack">
-            <h2 className="title-band">Opening hours</h2>
-            <OpeningHours rows />
-          </section>
+          <div className="stack">
+            <section className="card card--muted stack">
+              <h2 className="title-band">We are open</h2>
+              <OpeningHours rows />
+            </section>
+            <section className="card stack copy">
+              <h2 className="title-card">Contact Information</h2>
+              <p>
+                {site.name} a company by {site.legalName}
+              </p>
+              <Address />
+              <Phones />
+            </section>
+          </div>
           <section className="stack">
             <h2 className="title-section">Fees</h2>
             <div className="card-grid card-grid--two">
@@ -52,7 +58,7 @@ export default function Appointments() {
           ))}
         </div>
       </Section>
-      <BookingBand title="Ready to book?" text={`Or call us on ${site.phone}.`} />
+      <BookingBand />
     </>
   );
 }
