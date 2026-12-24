@@ -9,8 +9,9 @@ try {
 
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_VERSION: `1.${commits}` },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export for GitHub Pages; each page becomes its own folder with an index.html
+  output: "export",
+  trailingSlash: true,
 };
 
 export default nextConfig;
