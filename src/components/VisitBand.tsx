@@ -6,7 +6,7 @@ export function VisitBand() {
   return (
     <Band
       tone="dark"
-      title="Visit our clinic in Ilford"
+      title="Contact Information"
       text={
         <>
           {site.address.join(", ")}
@@ -16,8 +16,8 @@ export function VisitBand() {
       }
     >
       <div className="actions">
-        <ArrowLink href="/contact">Clinic details and map</ArrowLink>
-        <ArrowLink href="/appointments">Appointments & fees</ArrowLink>
+        <ArrowLink href="/contact">Contact Us</ArrowLink>
+        <ArrowLink href="/appointments">Appointments</ArrowLink>
       </div>
     </Band>
   );

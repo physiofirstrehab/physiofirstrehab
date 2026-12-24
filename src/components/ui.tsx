@@ -97,10 +97,10 @@ export function Band({
   );
 }
 
-export function BookingBand({ title = "Ready to get started?", text = "No referral is needed to book with us." }) {
+export function BookingBand({ title = "Book Appointment", text = "You can refer yourself i.e. you do not need a doctor to refer you to us." }) {
   return (
     <Band title={title} text={text}>
-      <BookButton label="Book an appointment" />
+      <BookButton label="Book Appointment" />
     </Band>
   );
 }

@@ -13,6 +13,16 @@ export function Address() {
   );
 }
 
+export function Phones() {
+  return (
+    <p>
+      Tel: <PhoneLink />
+      <br />
+      Mob: {site.mobile}
+    </p>
+  );
+}
+
 export function PhoneLink({ prefix = "" }: { prefix?: string }) {
   return (
     <a href={site.phoneHref} className="text-link">
