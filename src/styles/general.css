@@ -60,6 +60,9 @@ h3 {
   font-family: var(--font-heading-stack);
   font-weight: 600;
   line-height: 1.25;
+  /* titles are never justified, even inside justified text */
+  text-align: left;
+  hyphens: manual;
 }
 
 :focus-visible {
@@ -128,7 +131,6 @@ h3 {
 /* Body text is justified; hyphenation keeps the word gaps even on narrow screens */
 .lead,
 .copy,
-.article,
 .quote blockquote {
   text-align: justify;
   hyphens: auto;
