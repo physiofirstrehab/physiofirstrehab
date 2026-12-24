@@ -14,7 +14,7 @@ export default function Treatments() {
         <OpenFromHash />
         <div className="disclosure-list">
           {treatments.map((t) => (
-            <Disclosure key={t.slug} id={t.slug} title={t.title} icon={t.icon}>
+            <Disclosure key={t.slug} id={t.slug} title={t.title} summary={t.summary} icon={t.icon}>
               {t.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -30,10 +30,15 @@ export default function Treatments() {
               )}
             </Disclosure>
           ))}
+        </div>
+      </Section>
+      <Section tone="muted">
+        <div className="info-grid">
           {notes.map((note) => (
-            <Disclosure key={note.title} id={note.id} title={note.title}>
-              <p>{note.text}</p>
-            </Disclosure>
+            <section key={note.title} id={note.id} className="stack">
+              <h2 className="title-band">{note.title}</h2>
+              <p className="copy">{note.text}</p>
+            </section>
           ))}
         </div>
       </Section>
