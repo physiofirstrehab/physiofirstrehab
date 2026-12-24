@@ -125,6 +125,15 @@ h3 {
   line-height: 1.5rem;
 }
 
+/* Body text is justified; hyphenation keeps the word gaps even on narrow screens */
+.lead,
+.copy,
+.article,
+.quote blockquote {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .accent-rule {
   padding-left: 1rem;
   border-left: 2px solid var(--color-accent);
