@@ -2,52 +2,42 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
-}
+type Tone = "muted" | "dark";
 
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+// A page section with the standard width and spacing. "band" is the short version.
+export function Section({ tone, band, children }: { tone?: Tone; band?: boolean; children: ReactNode }) {
+  const classes = ["section", tone && `section--${tone}`, band && "section--band"].filter(Boolean).join(" ");
   return (
-    <p className={`text-xs font-semibold uppercase tracking-widest ${light ? "text-white/70" : "text-accent"}`}>
-      {children}
-    </p>
+    <section className={classes}>
+      <div className="wrap">{children}</div>
+    </section>
   );
 }
 
 // Booking is not wired up yet, so this button does nothing on purpose.
-export function BookButton({ light = false, label = "Book now" }: { light?: boolean; label?: string }) {
+export function BookButton({ label = "Book now" }: { label?: string }) {
   return (
-    <button
-      type="button"
-      className={`inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold sm:px-6 ${
-        light ? "bg-white text-primary-dark hover:bg-muted" : "bg-primary text-white hover:bg-primary-dark"
-      }`}
-    >
+    <button type="button" className="btn">
       {label}
     </button>
   );
 }
 
-export function ArrowLink({ href, children, light = false }: { href: string; children: ReactNode; light?: boolean }) {
+export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 ${
-        light ? "text-white" : "text-primary"
-      }`}
-    >
+    <Link href={href} className="arrow-link">
       {children}
-      <ArrowRight aria-hidden className="size-4" />
+      <ArrowRight aria-hidden />
     </Link>
   );
 }
 
-export function Placeholder({ label, className = "" }: { label: string; className?: string }) {
+export function Placeholder({ label, wide }: { label: string; wide?: boolean }) {
   return (
     <div
       role="img"
       aria-label={`Placeholder: ${label}`}
-      className={`flex items-center justify-center rounded-2xl border border-border bg-muted p-6 text-center text-sm text-muted-foreground ${className}`}
+      className={wide ? "image-placeholder image-placeholder--wide" : "image-placeholder"}
     >
       {label}
     </div>
@@ -56,26 +46,61 @@ export function Placeholder({ label, className = "" }: { label: string; classNam
 
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
-    <section className="border-b border-border bg-muted py-12 sm:py-16">
-      <Container>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-3 text-4xl font-semibold leading-tight text-primary-dark sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">{intro}</p>}
-      </Container>
-    </section>
+    <Section tone="muted">
+      <div className="stack">
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="title-page">{title}</h1>
+        {intro && <p className="lead">{intro}</p>}
+      </div>
+    </Section>
   );
 }
 
-export function CtaBand({ title, text }: { title: string; text: string }) {
+// Eyebrow and heading above a section's content, with an optional link on the right.
+export function SectionHeader({ eyebrow, title, link }: { eyebrow: string; title: string; link?: ReactNode }) {
   return (
-    <section className="border-t border-border bg-muted py-10">
-      <Container className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-2xl font-semibold text-primary-dark">{title}</h2>
-          <p className="mt-1 text-muted-foreground">{text}</p>
+    <header className="section-header">
+      <p className="eyebrow">{eyebrow}</p>
+      <div className="row row--end">
+        <h2 className="title-section">{title}</h2>
+        {link}
+      </div>
+    </header>
+  );
+}
+
+// Short strip with a heading on the left and one action on the right.
+export function Band({
+  tone = "muted",
+  eyebrow,
+  title,
+  text,
+  children,
+}: {
+  tone?: Tone | "plain";
+  eyebrow?: string;
+  title: string;
+  text?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <Section tone={tone === "plain" ? undefined : tone} band>
+      <div className="row">
+        <div className={eyebrow ? "stack stack--tight accent-rule" : "stack stack--tight"}>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 className="title-band">{title}</h2>
+          {text && <p className="copy">{text}</p>}
         </div>
-        <BookButton label="Book an appointment" />
-      </Container>
-    </section>
+        {children}
+      </div>
+    </Section>
+  );
+}
+
+export function BookingBand({ title = "Ready to get started?", text = "No referral is needed to book with us." }) {
+  return (
+    <Band title={title} text={text}>
+      <BookButton label="Book an appointment" />
+    </Band>
   );
 }
