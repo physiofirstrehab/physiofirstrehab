@@ -62,6 +62,18 @@
   gap: 0.75rem 1.5rem;
 }
 
+/* One above the other: centred on mobile, left on desktop */
+.actions--stacked {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 64rem) {
+  .actions--stacked {
+    align-items: flex-start;
+  }
+}
+
 /* Two columns on desktop, one on mobile */
 .split {
   display: grid;
