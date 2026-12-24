@@ -119,6 +119,21 @@
   }
 }
 
+/* Everything stacked and centred, at every screen size */
+.row.row--centred {
+  flex-direction: column;
+  align-items: center;
+}
+
+.row--centred :is(h2, .copy) {
+  text-align: center;
+  hyphens: manual;
+}
+
+.row--centred .actions {
+  justify-content: center;
+}
+
 @media (min-width: 64rem) {
   .split {
     grid-template-columns: 1fr 1fr;

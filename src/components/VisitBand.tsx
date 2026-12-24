@@ -6,6 +6,7 @@ export function VisitBand() {
   return (
     <Band
       tone="dark"
+      centred
       title="Contact Information"
       text={
         <>

@@ -85,17 +85,19 @@ export function Band({
   eyebrow,
   title,
   text,
+  centred,
   children,
 }: {
   tone?: Tone | "plain";
   eyebrow?: string;
   title: string;
   text?: ReactNode;
+  centred?: boolean;
   children: ReactNode;
 }) {
   return (
     <Section tone={tone === "plain" ? undefined : tone} band>
-      <div className="row">
+      <div className={centred ? "row row--centred" : "row"}>
         <div className={eyebrow ? "stack stack--tight accent-rule" : "stack stack--tight"}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 className="title-band">{title}</h2>
