@@ -54,16 +54,12 @@ export default function Home() {
       </Section>
 
       <Section id="about">
-        <div className="split">
-          <div className="stack">
-            <p className="eyebrow">About us</p>
-            <h2 className="title-section">{site.legalName}</h2>
-          </div>
-          <div className="stack">
-            {about.map((p) => (
-              <p key={p} className="copy">{p}</p>
-            ))}
-          </div>
+        <div className="narrow stack">
+          <p className="eyebrow">About us</p>
+          <h2 className="title-section">{site.legalName}</h2>
+          {about.map((p) => (
+            <p key={p} className="copy">{p}</p>
+          ))}
         </div>
       </Section>
 

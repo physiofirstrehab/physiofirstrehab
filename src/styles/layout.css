@@ -46,6 +46,13 @@
   margin-bottom: 2rem;
 }
 
+/* A centred column narrow enough to read comfortably */
+.narrow,
+.disclosure-list {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
 /* Spacing helpers */
 .stack > * + * {
   margin-top: 1rem;
@@ -89,6 +96,11 @@
   align-items: center;
 }
 
+/* both columns the same height */
+.split--stretch {
+  align-items: stretch;
+}
+
 /* Text on the left, action on the right; stacked on mobile */
 .row {
   display: flex;
@@ -127,7 +139,6 @@
 
 .row--centred :is(h2, .copy) {
   text-align: center;
-  hyphens: manual;
 }
 
 .row--centred .actions {
