@@ -17,8 +17,6 @@ export function Phones() {
   return (
     <p>
       Tel: <PhoneLink />
-      <br />
-      Mob: {site.mobile}
     </p>
   );
 }

@@ -6,8 +6,6 @@ export const site = {
   address: ["389 Cranbrook Road", "Ilford, Essex", "IG1 4UH"],
   phone: "020 8518 5341",
   phoneHref: "tel:+442085185341",
-  // TODO: confirm. This is the mobile on the current contact page; the appointments page lists 0787 321 3773.
-  mobile: "0795 758 5115",
   hours: [
     { days: "Monday-Friday", time: "09.30am to 7.00pm" },
     { days: "Saturday", time: "10.30am to 4.00pm" },
