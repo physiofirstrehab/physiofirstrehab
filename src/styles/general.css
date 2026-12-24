@@ -62,7 +62,6 @@ h3 {
   line-height: 1.25;
   /* titles are never justified, even inside justified text */
   text-align: left;
-  hyphens: manual;
 }
 
 :focus-visible {
@@ -128,12 +127,14 @@ h3 {
   line-height: 1.5rem;
 }
 
-/* Body text is justified; hyphenation keeps the word gaps even on narrow screens */
-.lead,
-.copy,
-.quote blockquote {
-  text-align: justify;
-  hyphens: auto;
+/* Longer body text is justified, but only where lines are wide enough to stay even:
+   not on phones, and not in intros or the small text inside cards. Words are never split. */
+@media (min-width: 48rem) {
+  .copy:not(.copy--small),
+  .disclosure__body p,
+  .quote blockquote {
+    text-align: justify;
+  }
 }
 
 .accent-rule {
