@@ -45,7 +45,7 @@ export default function Appointments() {
         </div>
       </Section>
       <Section>
-        <div className="info-grid">
+        <div className="info-list">
           {info.map((item) => (
             <section key={item.id} id={item.id} className="stack">
               <h2 className="title-band">{item.title}</h2>

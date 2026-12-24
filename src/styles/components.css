@@ -159,21 +159,15 @@ a.card:hover {
 }
 
 /* Short blocks of information, each with a line above */
-.info-grid {
+.info-list {
   display: grid;
-  gap: 2rem 2.5rem;
+  gap: 2rem;
 }
 
-.info-grid section {
+.info-list section {
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
   scroll-margin-top: 6rem;
-}
-
-@media (min-width: 48rem) {
-  .info-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 /* Dropdowns: a centred list of titles that open to show their text */

@@ -33,7 +33,7 @@ export default function Treatments() {
         </div>
       </Section>
       <Section tone="muted">
-        <div className="info-grid">
+        <div className="info-list">
           {notes.map((note) => (
             <section key={note.title} id={note.id} className="stack">
               <h2 className="title-band">{note.title}</h2>

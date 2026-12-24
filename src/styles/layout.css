@@ -48,7 +48,8 @@
 
 /* A centred column narrow enough to read comfortably */
 .narrow,
-.disclosure-list {
+.disclosure-list,
+.info-list {
   max-width: 52rem;
   margin-inline: auto;
 }
