@@ -3,17 +3,12 @@ import { TestimonialCard } from "@/components/TestimonialCard";
 import { TreatmentCard } from "@/components/TreatmentCard";
 import { ArrowLink, Band, BookButton, Placeholder, Section, SectionHeader } from "@/components/ui";
 import { VisitBand } from "@/components/VisitBand";
+import { about, highlights, partners, welcome } from "@/content/home";
 import { site } from "@/content/site";
-import { teamIntro } from "@/content/team";
-import { testimonials } from "@/content/testimonials";
+import { teaser, testimonials } from "@/content/testimonials";
 import { treatments } from "@/content/treatments";
 
-const reasons = [
-  { title: "No referral needed", text: "You can refer yourself. You do not need a doctor to refer you to us." },
-  { title: "Registered physiotherapists", text: "Our staff are registered with the Chartered Society of Physiotherapy (MCSP) and the HCPC." },
-  { title: "In clinic or at home", text: "In-clinic consultations in Ilford, and home visits for patients who cannot travel." },
-  { title: "Female physiotherapist on request", text: "Your gender and religious preferences are respected in your treatment." },
-];
+const homeCare = treatments.find((t) => t.slug === "home-care-services")!;
 
 export default function Home() {
   return (
@@ -21,15 +16,12 @@ export default function Home() {
       <Section tone="dark">
         <div className="split split--center">
           <div className="stack">
-            <p className="eyebrow">Physiotherapy in {site.location}</p>
-            <h1 className="title-page">Physiotherapy and rehabilitation, in clinic or at home.</h1>
-            <p className="lead">
-              A diverse team of chartered physiotherapists providing care tailored to your individual needs, from
-              musculoskeletal problems to stroke rehabilitation.
-            </p>
+            <p className="eyebrow">{site.location}</p>
+            <h1 className="title-page">Physiotherapy and Sports Injury Clinic</h1>
+            <p className="lead">{welcome}</p>
             <div className="actions">
-              <BookButton label="Book an appointment" />
-              <PhoneLink prefix="Call " />
+              <BookButton label="Book Appointment" />
+              <PhoneLink prefix="Tel: " />
             </div>
           </div>
           <Placeholder label="Clinic photo" />
@@ -38,7 +30,7 @@ export default function Home() {
 
       <Section band>
         <div className="row">
-          <h2 className="title-card">Private health insurance? We work with major insurers.</h2>
+          <h2 className="title-card">We are recognized by medical insurance companies</h2>
           <ul className="chip-list">
             {site.insurers.map((name) => (
               <li key={name}>{name}</li>
@@ -47,23 +39,18 @@ export default function Home() {
         </div>
       </Section>
 
-      <Band
-        tone="plain"
-        eyebrow="Care brought to you"
-        title="Physiotherapy at home"
-        text="Home visits for patients who are unable to travel to the clinic."
-      >
-        <ArrowLink href="/treatments/home-visits">About home visits</ArrowLink>
+      <Band tone="plain" eyebrow="Home visits" title={homeCare.title} text={homeCare.summary}>
+        <ArrowLink href={`/treatments/${homeCare.slug}`}>Read More</ArrowLink>
       </Band>
 
       <Section tone="muted">
         <SectionHeader
-          eyebrow="Our treatments"
-          title="How can we help you?"
-          link={<ArrowLink href="/treatments">View all treatments</ArrowLink>}
+          eyebrow="Treatments"
+          title="Our Treatments"
+          link={<ArrowLink href="/treatments">Read More</ArrowLink>}
         />
         <div className="card-grid">
-          {treatments.slice(0, 6).map((t) => (
+          {treatments.map((t) => (
             <TreatmentCard key={t.slug} treatment={t} />
           ))}
         </div>
@@ -72,38 +59,52 @@ export default function Home() {
       <Section>
         <div className="split">
           <div className="stack">
-            <p className="eyebrow">Why choose us</p>
-            <h2 className="title-section">Care you can trust</h2>
-            <p className="copy">
-              We adhere to the highest standards of corporate and clinical governance, and work with all major
-              insurance providers to facilitate your care.
-            </p>
+            <p className="eyebrow">About us</p>
+            <h2 className="title-section">{site.legalName}</h2>
           </div>
-          <ul className="feature-list">
-            {reasons.map((r) => (
-              <li key={r.title}>
-                <h3>{r.title}</h3>
-                <p className="copy copy--small">{r.text}</p>
-              </li>
+          <div className="stack">
+            {about.map((p) => (
+              <p key={p} className="copy">{p}</p>
             ))}
-          </ul>
+          </div>
         </div>
       </Section>
 
-      <Band title="Meet our team" text={teamIntro[0]}>
-        <ArrowLink href="/team">Meet your physiotherapists</ArrowLink>
-      </Band>
+      <Section tone="muted">
+        <div className="card-grid">
+          {highlights.map((h) => (
+            <section key={h.href} className="card stack">
+              <h2 className="title-card">{h.title}</h2>
+              <p className="copy copy--small">{h.text}</p>
+              <ArrowLink href={h.href}>Read More</ArrowLink>
+            </section>
+          ))}
+        </div>
+      </Section>
 
       <Section>
         <SectionHeader
-          eyebrow="Testimonials"
-          title="In our patients’ words"
-          link={<ArrowLink href="/testimonials">Read all testimonials</ArrowLink>}
+          eyebrow={teaser}
+          title="Testimonials & Comments"
+          link={<ArrowLink href="/testimonials">Read testimonials</ArrowLink>}
         />
         <div className="card-grid">
-          {testimonials.slice(0, 3).map((t) => (
+          {testimonials.slice(1, 4).map((t) => (
             <TestimonialCard key={t.name} {...t} />
           ))}
+        </div>
+      </Section>
+
+      <Section band>
+        <div className="row">
+          <h2 className="title-card">Our Partners</h2>
+          <ul className="chip-list">
+            {partners.map((p) => (
+              <li key={p.name}>
+                <a href={p.href}>{p.name}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
