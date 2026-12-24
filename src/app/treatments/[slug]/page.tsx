@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, CtaBand, PageHero, Placeholder } from "@/components/ui";
+import { BookingBand, PageHero, Placeholder, Section } from "@/components/ui";
 import { treatments } from "@/content/treatments";
 
 type Props = PageProps<"/treatments/[slug]">;
@@ -23,41 +23,41 @@ export default async function TreatmentPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow="Treatments" title={treatment.title} intro={treatment.summary} />
-      <section className="py-12 sm:py-16">
-        <Container className="grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <article className="space-y-5 text-lg leading-8">
+      <Section>
+        <div className="split split--main-aside">
+          <article className="article">
             {treatment.body.map((p) => (
               <p key={p}>{p}</p>
             ))}
             {treatment.list && (
               <>
-                <h2 className="pt-2 text-xl font-semibold text-primary-dark">{treatment.listTitle}</h2>
-                <ul className="list-disc space-y-1 pl-6">
+                <h2>{treatment.listTitle}</h2>
+                <ul>
                   {treatment.list.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </>
             )}
-            <Placeholder label={`${treatment.title} photo`} className="aspect-video" />
+            <Placeholder label={`${treatment.title} photo`} wide />
           </article>
-          <nav aria-label="Other treatments" className="self-start rounded-2xl border border-border p-5">
-            <h2 className="font-semibold text-primary-dark">Other treatments</h2>
-            <ul className="mt-3 space-y-2 text-sm">
+          <nav aria-label="Other treatments" className="card stack">
+            <h2 className="title-card">Other treatments</h2>
+            <ul className="link-list">
               {treatments
                 .filter((t) => t.slug !== slug)
                 .map((t) => (
                   <li key={t.slug}>
-                    <Link href={`/treatments/${t.slug}`} className="text-primary underline underline-offset-4">
+                    <Link href={`/treatments/${t.slug}`} className="text-link">
                       {t.title}
                     </Link>
                   </li>
                 ))}
             </ul>
           </nav>
-        </Container>
-      </section>
-      <CtaBand title="Book an appointment" text="No referral is needed to book with us." />
+        </div>
+      </Section>
+      <BookingBand title="Book an appointment" />
     </>
   );
 }
