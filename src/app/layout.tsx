@@ -3,7 +3,10 @@ import { Manrope, Sora } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
-import "./globals.css";
+import "@/styles/reset.css";
+import "@/styles/general.css";
+import "@/styles/layout.css";
+import "@/styles/components.css";
 
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
 const heading = Sora({ variable: "--font-heading", subsets: ["latin"] });
@@ -15,10 +18,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${body.variable} ${heading.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
+    <html lang="en-GB" className={`${body.variable} ${heading.variable}`}>
+      <body>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

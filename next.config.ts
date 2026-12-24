@@ -11,14 +11,6 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_VERSION: `1.${commits}` },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
