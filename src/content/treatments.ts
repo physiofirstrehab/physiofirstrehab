@@ -96,10 +96,12 @@ export const treatments: Treatment[] = [
 
 export const notes = [
   {
+    id: "consultations",
     title: "Treatments and Consultations",
     text: "Please be informed that during the physiotherapy and/or sports rehabilitation assessments and treatments sessions you may be required to get undressed to the level of shorts and T-shirt (in cases of pelvis and back assessments and treatments). We will do our very best to explain exactly what we will be doing and why and also make you feel at complete ease.",
   },
   {
+    id: "chaperones",
     title: "Chaperones",
     text: "Chaperone to accompany you at your appointments/treatment session are most welcome.",
   },

@@ -15,7 +15,8 @@ html {
 .card,
 .text-link,
 .arrow-link svg,
-.treatment-card__head svg,
+.disclosure,
+.disclosure__chevron,
 .site-nav a,
 .mobile-nav__panel a {
   transition:
@@ -44,8 +45,7 @@ a.card:active {
   transform: scale(0.99);
 }
 
-.arrow-link:hover svg,
-a.card:hover .treatment-card__head svg:last-child {
+.arrow-link:hover svg {
   transform: translateX(3px);
 }
 
@@ -82,6 +82,31 @@ a.card:hover .treatment-card__head svg:last-child {
     opacity var(--speed) var(--ease),
     transform var(--speed) var(--ease),
     visibility var(--speed);
+}
+
+/* Dropdowns: the chevron turns, and the content slides open where the browser supports it */
+.disclosure:hover {
+  border-color: var(--color-accent);
+}
+
+.disclosure[open] .disclosure__chevron {
+  transform: rotate(180deg);
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.disclosure::details-content {
+  height: 0;
+  overflow: hidden;
+  transition:
+    height 250ms var(--ease),
+    content-visibility 250ms allow-discrete;
+}
+
+.disclosure[open]::details-content {
+  height: auto;
 }
 
 /* Page entrance: the top section fades up when a page opens */
