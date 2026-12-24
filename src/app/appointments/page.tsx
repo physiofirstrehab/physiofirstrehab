@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Disclosure } from "@/components/Disclosure";
 import { Address, OpeningHours, Phones } from "@/components/ClinicInfo";
 import { BookingBand, PageHero, Section } from "@/components/ui";
 import { fees, info, intro } from "@/content/appointments";
@@ -47,14 +48,13 @@ export default function Appointments() {
         </div>
       </Section>
       <Section tone="muted">
-        <div className="info-grid">
+        <div className="disclosure-list">
           {info.map((item) => (
-            <section key={item.id} id={item.id} className="stack">
-              <h2 className="title-band">{item.title}</h2>
+            <Disclosure key={item.id} id={item.id} title={item.title}>
               {item.body.map((p) => (
-                <p key={p} className="copy">{p}</p>
+                <p key={p}>{p}</p>
               ))}
-            </section>
+            </Disclosure>
           ))}
         </div>
       </Section>
