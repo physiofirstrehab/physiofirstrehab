@@ -1,0 +1,265 @@
+/* Page structure: sections, grids, header and footer. */
+
+.wrap {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Sections */
+.section {
+  padding-block: var(--section-space);
+}
+
+.section + .section {
+  border-top: 1px solid var(--color-border);
+}
+
+.section--band {
+  padding-block: 2.5rem;
+}
+
+.section--muted {
+  background: var(--color-muted);
+}
+
+/* Dark surfaces swap the colour roles, so everything inside adapts by itself. */
+.section--dark,
+.site-footer {
+  --heading: var(--color-white);
+  --text: var(--color-white);
+  --text-muted: rgb(255 255 255 / 0.75);
+  --link: var(--color-white);
+  --eyebrow: rgb(255 255 255 / 0.7);
+  --border: rgb(255 255 255 / 0.2);
+  --placeholder-bg: rgb(255 255 255 / 0.1);
+  --btn-bg: var(--color-white);
+  --btn-bg-hover: var(--color-muted);
+  --btn-text: var(--color-primary-dark);
+
+  background: var(--color-primary-dark);
+  color: var(--text);
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+/* Spacing helpers */
+.stack > * + * {
+  margin-top: 1rem;
+}
+
+.stack--tight > * + * {
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Two columns on desktop, one on mobile */
+.split {
+  display: grid;
+  align-items: start;
+  gap: 2.5rem;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.split--center {
+  align-items: center;
+}
+
+/* Text on the left, action on the right; stacked on mobile */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 48rem) {
+  .row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .row--end {
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .split--main-aside {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .split--aside-main {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-grid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: var(--header-height);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header__phone,
+.site-nav {
+  display: none;
+}
+
+.logo {
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading-stack);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--color-accent);
+  font-weight: 400;
+}
+
+.site-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  color: var(--color-primary);
+}
+
+.mobile-nav__panel {
+  position: absolute;
+  top: var(--header-height);
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-white);
+}
+
+.mobile-nav__panel a {
+  display: block;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 500;
+}
+
+.mobile-nav__panel a:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .site-header__phone {
+    display: flex;
+  }
+
+  .logo {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* Footer */
+.site-footer__grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3rem;
+  font-size: 0.875rem;
+}
+
+.site-footer__grid :is(p, address, dl, ul) {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.site-footer__grid .site-footer__brand {
+  font-size: 1.125rem;
+}
+
+.site-footer__grid a:hover {
+  color: var(--color-white);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-footer__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
