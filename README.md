@@ -1,6 +1,6 @@
 # Physio First Rehab
 
-Demo website for a physiotherapy clinic in Ilford, Essex. Built with Next.js, TypeScript and Tailwind CSS.
+Demo website for a physiotherapy clinic in Ilford, Essex. Built with Next.js, TypeScript and plain CSS.
 
 ## Run locally
 
@@ -11,4 +11,4 @@ npm run dev
 
 Then open http://localhost:3000.
 
-Text content lives in `src/content/`. Theme colours are in `src/app/globals.css`.
+Text content lives in `src/content/`. Styles are in `src/styles/`.
