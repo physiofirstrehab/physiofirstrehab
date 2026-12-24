@@ -1,41 +1,24 @@
 import type { Metadata } from "next";
-import { User } from "lucide-react";
 import { ArrowLink, Band, PageHero, Section } from "@/components/ui";
-import { team, teamIntro } from "@/content/team";
+import { about, highlights } from "@/content/home";
+import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Team" };
+export const metadata: Metadata = { title: "Our Team" };
 
 export default function Team() {
   return (
     <>
-      <PageHero eyebrow="The people behind your care" title="Meet your physiotherapists" intro={teamIntro[0]} />
+      <PageHero eyebrow="Our Team" title="Learn about our team" intro={highlights[2].text} />
       <Section>
-        <div className="stack">
-          <div className="profile-grid">
-            {team.map((person, i) => (
-              <article key={i} className="profile stack">
-                <header className="profile__head">
-                  <span className="profile__avatar">
-                    <User aria-hidden />
-                  </span>
-                  <div>
-                    <p className="profile__role">{person.role}</p>
-                    <h2 className="title-band">{person.name}</h2>
-                  </div>
-                </header>
-                <p className="copy">{person.bio}</p>
-                <section className="profile__details">
-                  <h3>Qualifications</h3>
-                  <p className="copy copy--small">{person.qualifications}</p>
-                </section>
-              </article>
-            ))}
-          </div>
-          <p className="copy copy--small">{teamIntro[1]}</p>
-        </div>
+        <article className="article">
+          <h2>{site.legalName}</h2>
+          {about.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </article>
       </Section>
-      <Band title="Find the right care for you">
-        <ArrowLink href="/treatments">Explore our treatments</ArrowLink>
+      <Band title="Our Treatments">
+        <ArrowLink href="/treatments">Read More</ArrowLink>
       </Band>
     </>
   );
