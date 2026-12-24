@@ -14,6 +14,8 @@ const heading = Sora({ variable: "--font-heading", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description: `Physiotherapy and rehabilitation clinic in ${site.location}`,
+  // Demo site: keep it out of search engines
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
+import { PhoneLink } from "@/components/ClinicInfo";
 import { PageHero, Placeholder, Section, SectionHeader } from "@/components/ui";
 import { rooms } from "@/content/rooms";
 
@@ -22,7 +23,9 @@ export default function Rooms() {
             </ul>
             <p className="copy">{rooms.rates}</p>
             <p className="copy">{rooms.hours}</p>
-            <p>Call us: {rooms.phones}</p>
+            <p>
+              Call us: <PhoneLink />
+            </p>
           </div>
           <Placeholder label="Consultation room photo" />
         </div>
