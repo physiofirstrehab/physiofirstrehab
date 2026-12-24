@@ -24,7 +24,7 @@ export const highlights = [
   {
     title: "Learn about our team",
     text: "Each member of our team is an experienced chartered physiotherapist and...",
-    href: "/team",
+    href: "/#about",
   },
 ];
 

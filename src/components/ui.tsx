@@ -5,10 +5,20 @@ import type { ReactNode } from "react";
 type Tone = "muted" | "dark";
 
 // A page section with the standard width and spacing. "band" is the short version.
-export function Section({ tone, band, children }: { tone?: Tone; band?: boolean; children: ReactNode }) {
+export function Section({
+  tone,
+  band,
+  id,
+  children,
+}: {
+  tone?: Tone;
+  band?: boolean;
+  id?: string;
+  children: ReactNode;
+}) {
   const classes = ["section", tone && `section--${tone}`, band && "section--band"].filter(Boolean).join(" ");
   return (
-    <section className={classes}>
+    <section id={id} className={classes}>
       <div className="wrap">{children}</div>
     </section>
   );

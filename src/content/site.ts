@@ -19,8 +19,6 @@ export const site = {
 export const nav = [
   { href: "/treatments", label: "Treatments" },
   { href: "/appointments", label: "Appointments" },
-  { href: "/treatments/home-care-services", label: "Home visits" },
   { href: "/rooms", label: "Rooms" },
-  { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact Us" },
 ];
