@@ -1,16 +1,4 @@
-import {
-  Bone,
-  Brain,
-  ClipboardList,
-  Footprints,
-  Hand,
-  HeartHandshake,
-  House,
-  Target,
-  Thermometer,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { ClipboardList, Footprints, House, Target, Thermometer, Zap, type LucideIcon } from "lucide-react";
 
 export type Treatment = {
   slug: string;
@@ -22,118 +10,97 @@ export type Treatment = {
   list?: string[];
 };
 
-const TODO = "[TODO: description from the clinic]";
+export const intro = [
+  "We use a wide range of manual techniques such as mobilisations, spinal and peripheral manipulation, massage and exercise therapy aided by electrotherapy equipment.",
+  "Our staff is also qualified to use acupuncture for pain relief in conjunction with other physiotherapy techniques.",
+];
 
 export const treatments: Treatment[] = [
   {
     slug: "assessment",
     title: "Assessment",
     icon: ClipboardList,
-    summary: "A full examination of your problem before any treatment or advice.",
+    summary: "A full assessment with initial treatment plan takes approximately 60+ minutes.",
     body: [
-      "Prior to any treatment or advice, our chartered physiotherapists or sports rehabilitators will discuss your condition with you and carefully examine the nature of your problem, offering the best course of treatment.",
-      "From the assessment we decide whether physiotherapy alone or a combination with sports rehabilitation is appropriate. Only then is a treatment programme tailored to your needs put in place.",
-      "A full assessment with an initial treatment plan takes approximately 60 minutes or more. Follow-up treatment sessions take approximately 45 to 50 minutes.",
-    ],
-  },
-  {
-    slug: "orthopaedic-care",
-    title: "Orthopaedic care",
-    icon: Bone,
-    summary: "Care for musculoskeletal problems of the upper limbs, spine and lower legs.",
-    body: [
-      "Our in-house experts are well equipped to address musculoskeletal issues, whether they affect the upper extremities, the spine, or extend down to the lower legs.",
-      TODO,
-    ],
-  },
-  {
-    slug: "stroke-rehabilitation",
-    title: "Stroke rehabilitation",
-    icon: Brain,
-    summary: "Rehabilitation after a stroke, in clinic or in your own home.",
-    body: [TODO],
-  },
-  {
-    slug: "geriatric-support",
-    title: "Geriatric support",
-    icon: HeartHandshake,
-    summary: "Support for older adults, with home visits available.",
-    body: [TODO],
-  },
-  {
-    slug: "sports-massage",
-    title: "Sports massage",
-    icon: Hand,
-    summary: "Massage as part of our range of manual techniques.",
-    body: [
-      "We use a wide range of manual techniques such as mobilisations, spinal and peripheral manipulation, massage and exercise therapy.",
-      TODO,
+      "Prior to any treatment or advice, our chartered physiotherapists or sports rehabilitators will discuss your condition with you and carefully examine the nature of your problem offering best course of treatment. We can decide upon assessment made as to whether physiotherapy alone or a combination of sport rehabilitation is appropriate or not, only then a formulated treatment programme tailored to your needs is implemented.",
+      "A full assessment with initial treatment plan takes approximately 60+ minutes. Follow up treatment sessions takes approximately 45-50 minutes.",
     ],
   },
   {
     slug: "biomechanics-and-posture",
-    title: "Biomechanics & posture",
+    title: "Biomechanics and Posture",
     icon: Footprints,
-    summary: "Looking at the alignment of the whole body and its effect on movement.",
+    summary: "In our practice we address the alignment of the whole body and in particular the lower limb.",
     body: [
-      "Biomechanics is one aspect that is often overlooked when assessing musculoskeletal injuries. In our practice we address the alignment of the whole body, in particular the lower limb, and its effect on normal movement and muscle balance.",
-      "Pain and injury can arise when structures of the lower limb are not quite in line. This is referred to as mal-alignment. If the foot does not strike the ground properly, undue muscular strain and wear and tear on the joints can occur along the whole chain: foot, ankle, shin, knee, hip, back and neck.",
+      "Biomechanics is one aspect which is over looked to assess various musculoskeletal injuries. In our practice we address the alignment of the whole body and in particular the lower limb and its effect on normal movement and muscle balance.",
+      "Pain and injury can arise when structures of the lower limb are not quite in line. This is referred to as 'mal-alignment'. If the foot does not strike the ground properly undue muscular strain, wear and tear on the joints can occur in the whole chain (foot, ankle, shin, knee, hip, back and neck).",
     ],
   },
   {
     slug: "acupuncture",
     title: "Acupuncture",
     icon: Target,
-    summary: "Used for pain relief alongside other physiotherapy techniques.",
+    summary: "It is used by health professionals who are specially trained in acupuncture.",
     body: [
-      "Acupuncture has been practised for over 2,500 years. It is used by health professionals who are specially trained in acupuncture.",
-      "It enhances pain modulation by stimulating the brain and the spinal cord, resulting in the release of natural pain killers called endorphins. Endorphins reduce the sensation of pain, assist the body's healing process and offer pain relief as a precursor to other exercises and manual therapies.",
+      "Acupuncture has been practiced for over 2500-3000 years. It is used by health professionals who are specially trained in acupuncture.",
+      "Its use is based on research and medical findings, it enhances pain modulation by the stimulation of the brain and the spinal cord resulting in the release of natural pain killers (hormones) called endorphins that help to ease pain. Endorphins reduce the sensation of pain and affect emotions. They assist the body's healing process and offer pain relief as a precursor for other exercises and manual therapies.",
     ],
     listTitle: "Acupuncture can be used for many conditions, including:",
     list: [
-      "Soft tissue problems",
+      "Soft tissues problems",
       "Frozen shoulder",
-      "Acute and chronic spinal problems (low back pain, thoracic and cervical spine ailments)",
-      "Tennis and golfer's elbow",
-      "Migraines and headaches",
+      "Acute and Chronic Spinal Problems (Low Back Pain, Thoracic and cervical spine ailments)",
+      "Tennis /Golfers Elbow",
+      "Migraines and Headaches",
     ],
   },
   {
     slug: "electrotherapy",
     title: "Electrotherapy",
     icon: Zap,
-    summary: "Electrical modalities for nerve and muscle related conditions.",
+    summary: "Electric Modalities can be used to treat a variety of nerve and muscle related conditions.",
     body: [
-      "Electrical modalities can be used to treat a variety of nerve and muscle related conditions.",
-      "They are used for relief of muscle spasms, prevention of muscle wasting and muscle re-education, increasing local blood circulation, maintaining and increasing the range of motion of joints, and the relief and reduction of pain.",
+      "Electric Modalities can be used to treat a variety of nerve and muscle related conditions.",
+      "In order for relief of muscle spasms, prevention or retardation of muscle wasting and its re-education, increase in local blood circulation, Maintaining and increasing range of motion of the joints preventing contractures, relief and reduction in pain.",
     ],
-    listTitle: "We use:",
+    listTitle: "Using:",
     list: [
-      "Electric muscle stimulators",
-      "Therapeutic ultrasound",
-      "Electro-acupuncture",
-      "Transcutaneous electrical nerve stimulation (TENS)",
-      "Interferential therapy",
+      "Electric Muscle Stimulators",
+      "Therapeutic Ultrasound",
+      "Electro-Acupuncture",
+      "Transcutaneous Electrical Stimulation (TENS)",
+      "Interferential Therapy",
     ],
   },
   {
     slug: "thermotherapy-and-cryotherapy",
-    title: "Thermotherapy & cryotherapy",
+    title: "Thermotherapy and Cryotherapy",
     icon: Thermometer,
-    summary: "Heat and cold treatment for soft tissue and muscle conditions.",
+    summary: "Thermo or Cryotherapy can be used to treat a variety of soft tissue and muscle related conditions.",
     body: [
-      "Thermotherapy or cryotherapy can be used to treat a variety of soft tissue and muscle related conditions.",
-      "They are used for relief of muscle spasms, increasing local blood circulation, maintaining and increasing the range of motion of joints, and the relief and reduction of pain.",
+      "Thermo or Cryotherapy can be used to treat a variety of soft tissue and muscle related conditions.",
+      "In order for relief of muscle spasms, increase in local blood circulation, Maintaining and increasing range of motion of the joints preventing contractures, relief and reduction in pain.",
     ],
   },
   {
-    slug: "home-visits",
-    title: "Home visits",
+    slug: "home-care-services",
+    title: "Home care services",
     icon: House,
-    summary: "Physiotherapy and rehabilitation in the comfort of your own home.",
+    summary: "Home care services are available on request for patients or individuals unable to commute to our premises.",
     body: [
-      "Home care services are available on request for patients who are unable to travel to our premises.",
-      "We provide specialist physiotherapy and rehabilitation at your home for the ease, comfort and wellbeing of patients and carers alike. Home visits offer the exclusive attention of a health professional in the security and privacy of your own home.",
+      "Home care services are available on request for patients or individuals unable to commute to our premises. The task of homecare services is to recommend a specialist Physiotherapy/Rehabilitation services at client's home for ease, comfort and wellbeing of patient and carers alike.",
+      "Home visits offer exclusive attention of a health professional in the security and privacy of your abode.",
     ],
+  },
+];
+
+export const notes = [
+  {
+    title: "Treatments and Consultations",
+    text: "Please be informed that during the physiotherapy and/or sports rehabilitation assessments and treatments sessions you may be required to get undressed to the level of shorts and T-shirt (in cases of pelvis and back assessments and treatments). We will do our very best to explain exactly what we will be doing and why and also make you feel at complete ease.",
+  },
+  {
+    title: "Chaperones",
+    text: "Chaperone to accompany you at your appointments/treatment session are most welcome.",
   },
 ];

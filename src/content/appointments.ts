@@ -1,85 +1,93 @@
+export const intro = "We at First Rehabilitation and Physiotherapy Centre Ltd offer flexible appointments.";
+
 export const fees = [
   {
-    title: "Private physiotherapy",
+    title: "Private Physiotherapy",
     rows: [
-      { label: "Physiotherapy consultation", price: "£60.00" },
+      { label: "Physiotherapy Consultation", price: "£60.00" },
       { label: "Follow-up treatment session", price: "£60.00" },
     ],
   },
   {
-    title: "Private dry needling / acupuncture",
+    title: "Private Dry needling/ Acupuncture",
     rows: [
       { label: "Initial consultation", price: "£65.00" },
       { label: "Follow-up session", price: "£60.00" },
     ],
   },
   {
-    title: "Personal injury medico-legal reports",
+    title: "Personal Injury Medico legal Assessment/Interim/Discharge Reports",
     rows: [
-      { label: "Initial assessment report (pre-treatment)", price: "£95.00" },
-      { label: "Final assessment / discharge report (post-treatment)", price: "£95.00" },
-      { label: "Physiotherapy, per session", price: "£62.00" },
+      { label: "Initial Assessment Report (Pre Treatment)", price: "£95.00" },
+      { label: "Final Assessment (Discharge Report) (Post treatment)", price: "£95.00" },
+      { label: "Physiotherapy/session price", price: "£62.00" },
     ],
   },
   {
-    title: "Private assessment reports",
+    title: "Private Assessment Reports",
     rows: [
-      { label: "Initial assessment report (pre-treatment)", price: "£95.00" },
-      { label: "Final assessment / discharge report (post-treatment)", price: "£95.00" },
+      { label: "Initial Assessment Report (Pre Treatment)", price: "£95.00" },
+      { label: "Final Assessment (Discharge Report) (Post treatment)", price: "£95.00" },
     ],
   },
   {
     title: "Other",
     rows: [
-      { label: "Domiciliary / home visit", price: "£110.00" },
-      { label: "Assessment / treatment record copies", price: "£50.00" },
+      { label: "Assessment/Treatment Record Copies", price: "£50.00" },
+      { label: "Domiciliary/Home Visits", price: "£110.00" },
     ],
   },
 ];
 
 export const info = [
   {
-    id: "referrals",
-    title: "Referrals",
+    id: "cancellations",
+    title: "Cancellations",
     body: [
-      "You can refer yourself: you do not need a doctor to refer you to us. If you are making a claim on your private health insurance you may need a GP referral (for example Aviva or Bupa).",
-      "We accept referrals from employers, solicitors, health insurance companies, occupational health, medical reporting organisations, intermediary companies, consultants and GPs.",
+      "Minimum of 24 hours notice for change or cancellation of any appointment/s, as you (client) will be apt for a full fee.",
     ],
   },
   {
-    id: "insurance",
-    title: "Health and medical insurance",
+    id: "referrals",
+    title: "Referrals",
     body: [
-      "We are recognised by medical insurance companies including Aviva, Simplyhealth, Standard Life, AXA PPP, PruHealth, Cigna and Bupa.",
-      "We can invoice your insurance company on your behalf. If you have paid us directly, we will give you a receipt which you can send to your insurer for reimbursement. Please contact your insurance company for the procedure you must follow.",
-      "Medical insurance and GP referral fees may vary. Neither the clinic nor any individual therapist can be held responsible for non-payment of claims.",
+      "You can refer yourself i.e. you do not need a doctor to refer you to us, conversely if you are to make a claim on your private health insurance you may need a GP referral (i.e. AVIVA, BUPA).",
+      "We accept referrals from Employers, Solicitors; Health Insurance Companies, Occupational Health, Medical Reporting Organisations, Intermediary Companies, Consultants and GP's.",
     ],
   },
   {
     id: "medico-legal",
-    title: "Personal injury and medico-legal cases",
+    title: "Personal Injury Medico legal rehabilitation Cases",
     body: [
-      "We frequently work with solicitors and case managers to provide physiotherapy treatment to injured individuals. We will invoice and liaise with your solicitor, case manager or insurance company directly, leaving you to concentrate on your rehabilitation.",
+      "Physio first Rehab frequently work with solicitors and case managers to provide physiotherapy treatment to injured individuals. Physio first Rehab will invoice and liaise with your solicitor, case manager, or insurance company direct, leaving you to concentrate on your rehabilitation without worrying about any costs incurred.",
     ],
   },
   {
-    id: "cancellations",
-    title: "Cancellations",
+    id: "home-care",
+    title: "Home care services",
     body: [
-      "Please give a minimum of 24 hours' notice to change or cancel an appointment. Otherwise the full fee applies.",
+      "Home care services are available on request for patients or individuals unable to commute to our premises. The task of homecare services is to recommend a specialist Physiotherapy/Rehabilitation services at client's home for ease, comfort and wellbeing of patient and carers alike. Home visits offer exclusive attention of a health professional in the security and privacy of your abode.",
     ],
   },
   {
-    id: "your-appointment",
-    title: "At your appointment",
+    id: "insurance",
+    title: "Health/Medical Insurance",
     body: [
-      "During assessment and treatment sessions you may be asked to undress to shorts and a T-shirt, for example for pelvis and back assessments. We will explain exactly what we are doing and why, and do our best to put you at ease.",
-      "A chaperone is most welcome to accompany you to your appointment or treatment session.",
+      "We are recognized by medical insurance companies to name a few (AVIVA, SimplyHealth, STANDARD LIFE, AXA-PPP, PruHealth, CIGNA AND BUPA).",
+    ],
+  },
+  {
+    id: "invoice",
+    title: "Invoice Procedure",
+    body: [
+      "We will invoice your insurance/medical company on your behalf against your insurance. Or you may be able to reclaim the cost of your treatment/s if you are medically insured, but you have paid us cash or cheque for your treatments/s, and therefore you are advised to contact your insurance company for the course of action you must follow. You will still, be likely to pay for your consultation/s as you go and we will give you a receipt for your treatment/s (where applicable) which you can then send to your insurance company for your reimbursement/refund.",
+      "* Medical insurances and GP Referral fees may vary!",
+      "Please note that neither the clinic nor any individual therapist can be held responsible for non-payment of claims.",
     ],
   },
   {
     id: "payment",
-    title: "Payment methods",
-    body: ["We accept cheque (with guarantee card) or cash only."],
+    title: "Payment Methods",
+    body: ["We accept cheque (with guarantee card) or cash Only."],
   },
 ];

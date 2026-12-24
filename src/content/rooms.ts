@@ -1,20 +1,19 @@
 export const rooms = {
-  intro:
-    "Our therapy and consulting rooms are available to rent in Ilford, Essex, in an ideal location close to Gants Hill underground station with a bus stop outside the clinic.",
-  features: [
-    "Natural light and neutral decor",
-    "Individual door entry",
-    "WiFi internet connection",
-    "Two comfortable chairs, couch, desk and chair",
-    "Kitchenette and W.C. for visitors",
-    "Waiting area",
-    "No receptionist",
+  title: "Medical Consultation Rooms for Medco Experts",
+  intro: "Ideal Location close to Gants hill underground station. Bus stop outside clinic.",
+  details: [
+    "Our therapy and consulting rooms are available to rent in Ilford, Essex.",
+    "Each room benefits from natural light, neutral decor, individual door entry, WIFI internet connection.",
+    "The furniture includes two comfortable chairs, couch, desk and chair.",
+    // TODO: confirm. The current site says "a waiting area with two 8 chairs".
+    "There are kitchenette and W.C for visitors, and a waiting area. There is no receptionist.",
   ],
-  rates: "Rates are agreed on negotiation.",
-  hours: "Rooms are available 11:00 to 18:00 Monday to Friday and 12:00 to 16:00 on Saturdays.",
+  rates: "Rates/ Fee charges: as agreed on negotiation.",
+  hours: "We are open from 11:00 to 18:00 Monday to Friday and 12:00 to 16:00 on Saturdays.",
+  phones: "0208518 5341 or 07985915917",
   travel: [
-    { title: "Train", text: "Gants Hill station (zone 4) is a 10 to 15 minute walk away." },
-    { title: "Bus", text: "Eight routes pass by, 5 minutes from Gants Hill station: 123, 128, 150, 169, 179, 296, 396 and 462." },
-    { title: "Car and motorcycle", text: "Limited parking on the premises, with plenty of street parking nearby where there are no yellow lines." },
+    { title: "Train", text: "Gants Hill station (zone 4) is a 10 -15 minute walk away." },
+    { title: "Bus links", text: "8 different buses pass by - 5 mins from Gants Hill tube station: via 123, 128, 150, 169, 179, 296, 396, 462." },
+    { title: "Car Parking / Motorcycles", text: "We have limited car parking facility on the premises, otherwise there are plenty street parking spaces on no yellow lines." },
   ],
 };
