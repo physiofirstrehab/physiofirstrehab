@@ -133,20 +133,6 @@ a.card:hover {
 }
 
 /* Lists */
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.chip-list li {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
-
 .check-list li {
   display: flex;
   align-items: flex-start;

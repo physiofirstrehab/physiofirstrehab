@@ -93,13 +93,9 @@ export default function Home() {
       </Section>
 
       <Section band>
-        <div className="row">
+        <div className="stack">
           <h2 className="title-card">Our Partners</h2>
-          <ul className="chip-list">
-            {partners.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
+          <Marquee items={partners} />
         </div>
       </Section>
 
