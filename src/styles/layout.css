@@ -185,6 +185,17 @@
   left: 0;
   border-bottom: 1px solid var(--color-border);
   background: var(--color-white);
+  box-shadow: 0 12px 24px rgb(12 53 106 / 0.08);
+  /* closed by default; MobileNav sets data-open */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+}
+
+.mobile-nav__panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
 }
 
 .mobile-nav__panel a {

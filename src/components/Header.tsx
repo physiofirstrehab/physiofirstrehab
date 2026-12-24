@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Menu, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { nav, site } from "@/content/site";
+import { MobileNav } from "./MobileNav";
 import { BookButton } from "./ui";
 
 export function Header() {
@@ -27,14 +28,7 @@ export function Header() {
           </a>
           <BookButton />
 
-          <details className="mobile-nav">
-            <summary aria-label="Menu" className="icon-button">
-              <Menu aria-hidden />
-            </summary>
-            <nav aria-label="Mobile" className="mobile-nav__panel">
-              <div className="wrap">{links}</div>
-            </nav>
-          </details>
+          <MobileNav items={nav} />
         </div>
       </div>
     </header>
