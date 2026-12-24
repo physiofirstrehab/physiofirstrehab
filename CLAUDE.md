@@ -10,6 +10,10 @@ direction before the real build. Keep it simple and visual. This is a client pro
 - Icons: lucide-react. Fonts: Sora (headings) and Manrope (body) via next/font.
 - Don't add other libraries without asking.
 
+## Hosting
+- GitHub Pages at physiofirstrehab.ashars.co.uk, as a static export (`output: "export"`), so no
+  server-only Next.js features. `.github/workflows/deploy.yml` deploys on every push to `main`.
+
 ## Structure
 - `src/content/*.ts`: all page text, as plain objects
 - `src/components/`: small reusable components
