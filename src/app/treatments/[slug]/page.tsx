@@ -22,7 +22,7 @@ export default async function TreatmentPage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow="Treatments" title={treatment.title} intro={treatment.summary} />
+      <PageHero eyebrow="Our Treatments" title={treatment.title} />
       <Section>
         <div className="split split--main-aside">
           <article className="article">
@@ -57,7 +57,7 @@ export default async function TreatmentPage({ params }: Props) {
           </nav>
         </div>
       </Section>
-      <BookingBand title="Book an appointment" />
+      <BookingBand />
     </>
   );
 }
