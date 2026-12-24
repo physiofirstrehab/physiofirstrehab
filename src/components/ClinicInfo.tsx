@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 
-export function Address() {
+export function Address({ oneLine }: { oneLine?: boolean }) {
+  if (oneLine) return <address>{site.address.join(", ")}</address>;
   return (
     <address>
       {site.address.map((line) => (

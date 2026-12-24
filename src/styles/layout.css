@@ -234,8 +234,8 @@
 /* Footer */
 .site-footer__grid {
   display: grid;
-  gap: 2.5rem;
-  padding-block: 3rem;
+  gap: 2rem;
+  padding-block: 2.5rem;
   font-size: 0.875rem;
 }
 
@@ -246,6 +246,12 @@
 
 .site-footer__grid .site-footer__brand {
   font-size: 1.125rem;
+}
+
+/* Links sit in two columns so the footer stays short */
+.site-footer__links {
+  columns: 2;
+  column-gap: 2rem;
 }
 
 .site-footer__grid a:hover {
@@ -271,6 +277,6 @@
 
 @media (min-width: 64rem) {
   .site-footer__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
