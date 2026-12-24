@@ -7,7 +7,7 @@ direction before the real build. Keep it simple and visual. This is a client pro
 
 ## Stack
 - Next.js (App Router), TypeScript, Tailwind CSS. No database, CMS or auth.
-- Icons: lucide-react. Fonts: next/font with Google Fonts.
+- Icons: lucide-react. Fonts: Sora (headings) and Manrope (body) via next/font.
 - Don't add other libraries without asking.
 
 ## Structure
@@ -19,32 +19,26 @@ direction before the real build. Keep it simple and visual. This is a client pro
 ## Design
 - Follow the layout, spacing and feel of the `/reference` screenshots, never their colours, logo,
   images or wording.
-- The palette is a placeholder until the client confirms it.
+- The palette is the blues of the current physiofirstrehab.co.uk, for now.
 - Clean and plain: no gradients or heavy effects. `rounded-2xl` cards, generous whitespace, large headings.
 - Mobile-first. Every page must work at 360px wide.
-- Every page has a sticky header with logo, nav and a "Book now" button.
+- Every page has a sticky header with logo, nav and a "Book now" button. The button does nothing yet.
+- Pages are information only for now: no forms, carousels or other interaction.
 - Show the version as `1.<commit count>` in the footer.
 - Ask for confirmation before destructive or exit actions in the interface.
 
 ## Content
-- Never copy text or images from other sites.
+- Text comes from the client's current site, physiofirstrehab.co.uk, tidied up. Never copy text or
+  images from any other site.
 - Never invent facts: no made-up qualifications, prices, reviews, awards or medical claims. Use
   placeholders such as `[TODO: practitioner bio]` or `£[price]`.
-- Label placeholder testimonials "Sample testimonial" in the UI.
+- Testimonials are the real ones from the client's site. Label any placeholder one "Sample testimonial".
 - Use grey labelled placeholder blocks or `/public/placeholder/*` for images. No photos of real people.
 
-## Services
-Orthopaedic care, Stroke rehabilitation, Geriatric support, Sports massage, Biomechanics & posture,
-Acupuncture, Electrotherapy, Home visits. (Occupational Therapy comes later.)
-
 ## Pages
-1. Home `/`: hero, services grid, why choose us, team preview, sample testimonials, location/hours,
-   final call to action
-2. Treatments `/treatments` and one shared template at `/treatments/[slug]`
-3. Team `/team`
-4. Contact `/contact`: form UI only, map placeholder
-5. Booking `/booking`: service, practitioner, then fake time slots. Marked "Demo: real booking via
-   Cal.com in the final site"
+Home `/`, Treatments `/treatments` with one shared template at `/treatments/[slug]`, Appointments & fees
+`/appointments`, Team `/team`, Testimonials `/testimonials`, Rooms `/rooms`, Contact `/contact`.
+Treatments are listed in `src/content/treatments.ts`. (Occupational Therapy comes later.)
 
 ## Code
 - Build one page or component at a time. Change only what the task needs.
@@ -66,4 +60,6 @@ Acupuncture, Electrotherapy, Home visits. (Occupational Therapy comes later.)
 - Keep a list of parked items and bring them up again.
 
 ## Parked
+- Booking page (Cal.com in the final site): not built; "Book now" goes nowhere for now.
+- Confirm with the client: mobile number, team names and bios, text for treatments marked `[TODO]`.
 - "Send-to-developer" client feedback feature: do not build yet.
