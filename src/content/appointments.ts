@@ -51,7 +51,7 @@ export const info = [
     id: "referrals",
     title: "Referrals",
     body: [
-      "You can refer yourself i.e. you do not need a doctor to refer you to us, conversely if you are to make a claim on your private health insurance you may need a GP referral (i.e. AVIVA, BUPA).",
+      "You can refer yourself i.e. you do not need a doctor to refer you to us, conversely if you are to make a claim on your private health insurance you may need a GP referral (i.e. Insurer 1, Insurer 7).",
       "We accept referrals from Employers, Solicitors; Health Insurance Companies, Occupational Health, Medical Reporting Organisations, Intermediary Companies, Consultants and GP's.",
     ],
   },
@@ -73,7 +73,7 @@ export const info = [
     id: "insurance",
     title: "Health/Medical Insurance",
     body: [
-      "We are recognized by medical insurance companies to name a few (AVIVA, SimplyHealth, STANDARD LIFE, AXA-PPP, PruHealth, CIGNA AND BUPA).",
+      "We are recognized by medical insurance companies to name a few (Insurer 1, Insurer 2, Insurer 3, Insurer 4, Insurer 5, Insurer 6 and Insurer 7).",
     ],
   },
   {

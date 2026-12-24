@@ -11,11 +11,9 @@ export default function UsefulLinks() {
       <Section>
         <div className="card-grid card-grid--two">
           {usefulLinks.map((link) => (
-            <section key={link.href} className="card stack stack--tight">
+            <section key={link.name} className="card stack stack--tight">
               <h2 className="title-card">{link.name}</h2>
-              <p>
-                <a href={link.href} className="text-link">{link.label}</a>
-              </p>
+              <p className="copy">{link.label}</p>
             </section>
           ))}
         </div>

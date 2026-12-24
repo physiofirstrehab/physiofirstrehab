@@ -13,7 +13,7 @@ export const site = {
   ],
   mapEmbed:
     "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2479.890143639864!2d0.0636336!3d51.5702474!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a6ee89eff5fb%3A0xf5333fa92e80a37b!2s389+Cranbrook+Rd!5e0!3m2!1sen!2s!4v1394205690225",
-  insurers: ["AVIVA", "SimplyHealth", "STANDARD LIFE", "AXA-PPP", "PruHealth", "CIGNA", "BUPA"],
+  insurers: ["Insurer 1", "Insurer 2", "Insurer 3", "Insurer 4", "Insurer 5", "Insurer 6", "Insurer 7"],
 };
 
 export const nav = [
