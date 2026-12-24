@@ -5,21 +5,31 @@ import type { ReactNode } from "react";
 type Tone = "muted" | "dark";
 
 // A page section with the standard width and spacing. "band" is the short version.
-export function Section({ tone, band, children }: { tone?: Tone; band?: boolean; children: ReactNode }) {
+export function Section({
+  tone,
+  band,
+  id,
+  children,
+}: {
+  tone?: Tone;
+  band?: boolean;
+  id?: string;
+  children: ReactNode;
+}) {
   const classes = ["section", tone && `section--${tone}`, band && "section--band"].filter(Boolean).join(" ");
   return (
-    <section className={classes}>
+    <section id={id} className={classes}>
       <div className="wrap">{children}</div>
     </section>
   );
 }
 
-// Booking is not wired up yet, so this button does nothing on purpose.
+// Booking is not built yet, so this goes to the under construction page.
 export function BookButton({ label = "Book now" }: { label?: string }) {
   return (
-    <button type="button" className="btn">
+    <Link href="/under-construction" className="btn">
       {label}
-    </button>
+    </Link>
   );
 }
 
@@ -75,17 +85,19 @@ export function Band({
   eyebrow,
   title,
   text,
+  centred,
   children,
 }: {
   tone?: Tone | "plain";
   eyebrow?: string;
   title: string;
   text?: ReactNode;
+  centred?: boolean;
   children: ReactNode;
 }) {
   return (
     <Section tone={tone === "plain" ? undefined : tone} band>
-      <div className="row">
+      <div className={centred ? "row row--centred" : "row"}>
         <div className={eyebrow ? "stack stack--tight accent-rule" : "stack stack--tight"}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 className="title-band">{title}</h2>

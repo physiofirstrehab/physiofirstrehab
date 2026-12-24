@@ -7,6 +7,7 @@ import "@/styles/reset.css";
 import "@/styles/general.css";
 import "@/styles/layout.css";
 import "@/styles/components.css";
+import "@/styles/animations.css";
 
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
 const heading = Sora({ variable: "--font-heading", subsets: ["latin"] });

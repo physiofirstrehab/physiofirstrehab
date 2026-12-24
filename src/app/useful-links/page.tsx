@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero, Section } from "@/components/ui";
 import { usefulLinks } from "@/content/links";
 
@@ -13,7 +14,11 @@ export default function UsefulLinks() {
           {usefulLinks.map((link) => (
             <section key={link.name} className="card stack stack--tight">
               <h2 className="title-card">{link.name}</h2>
-              <p className="copy">{link.label}</p>
+              <p>
+                <Link href="/under-construction" className="text-link">
+                  {link.label}
+                </Link>
+              </p>
             </section>
           ))}
         </div>

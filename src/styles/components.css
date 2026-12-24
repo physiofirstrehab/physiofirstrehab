@@ -1,4 +1,4 @@
-/* Reusable pieces: cards, lists, team profiles and article text. */
+/* Reusable pieces: cards, lists and dropdowns. */
 
 /* Cards */
 .card {
@@ -17,29 +17,28 @@ a.card:hover {
   background: var(--color-muted);
 }
 
+/* Centred: icon on top, then title and summary */
 .treatment-card {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-}
-
-.treatment-card__head {
-  display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  padding-block: 1.75rem;
 }
 
-.treatment-card__head svg {
-  flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
+.treatment-card :is(h3, .copy) {
+  text-align: center;
+}
+
+.treatment-card > svg {
+  width: 1.75rem;
+  height: 1.75rem;
   color: var(--color-accent);
 }
 
-.treatment-card__head svg:last-child {
-  width: 1rem;
-  height: 1rem;
-  margin-left: auto;
+.treatment-card .arrow-link {
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
 .quote {
@@ -59,6 +58,44 @@ a.card:hover {
   color: var(--heading);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* Sideways-scrolling strip of logo cards (see Marquee.tsx) */
+.marquee {
+  overflow: hidden;
+  /* fade the strip out at both ends instead of chopping it off */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 9rem;
+  margin-right: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.logo-card__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.5rem;
+  background: var(--placeholder-bg);
+  font-size: 0.75rem;
 }
 
 /* Media */
@@ -95,20 +132,6 @@ a.card:hover {
 }
 
 /* Lists */
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.chip-list li {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
-
 .check-list li {
   display: flex;
   align-items: flex-start;
@@ -135,22 +158,73 @@ a.card:hover {
   margin-top: 0.5rem;
 }
 
-/* Blocks of information separated by a line above */
-.info-grid {
+/* Short blocks of information, each with a line above */
+.info-list {
   display: grid;
-  gap: 2rem 2.5rem;
+  gap: 2rem;
 }
 
-.info-grid section {
+.info-list section {
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
   scroll-margin-top: 6rem;
 }
 
-@media (min-width: 48rem) {
-  .info-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* Dropdowns: a centred list of titles that open to show their text */
+.disclosure {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  scroll-margin-top: 5rem;
+}
+
+.disclosure + .disclosure {
+  margin-top: 0.75rem;
+}
+
+.disclosure summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  /* so the focus outline follows the rounded corners */
+  border-radius: var(--radius-card);
+}
+
+.disclosure__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.disclosure__heading .copy {
+  text-align: left;
+}
+
+.disclosure summary svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-accent);
+}
+
+.disclosure .disclosure__chevron {
+  margin-left: auto;
+}
+
+.disclosure__body {
+  padding: 0 1.25rem 1.25rem;
+  color: var(--text-muted);
+  line-height: 1.75rem;
+}
+
+.disclosure__body > * + * {
+  margin-top: 0.75rem;
+}
+
+.disclosure__body ul {
+  padding-left: 1.5rem;
+  list-style: disc;
 }
 
 .contact-list section + section {
@@ -170,6 +244,40 @@ a.card:hover {
   color: var(--color-accent);
 }
 
+/* Price list: one card, groups flow into two balanced columns on wider screens */
+.fee-list {
+  padding: 1rem 1.5rem;
+}
+
+.fee-list__group {
+  padding-block: 0.75rem;
+  break-inside: avoid;
+}
+
+.fee-list__group h3 {
+  margin-bottom: 0.5rem;
+}
+
+.fee-list .data-list {
+  font-size: 0.9375rem;
+}
+
+.fee-list .data-list div {
+  padding-block: 0.5rem;
+}
+
+.fee-list .data-list dt {
+  color: var(--text-muted);
+}
+
+@media (min-width: 48rem) {
+  .fee-list {
+    padding: 1.25rem 2rem;
+    columns: 2;
+    column-gap: 3rem;
+  }
+}
+
 /* Label and value rows: opening hours and fees */
 .data-list div {
   display: flex;
@@ -185,37 +293,6 @@ a.card:hover {
   white-space: nowrap;
 }
 
-.data-list--compact div {
-  padding-block: 0.25rem;
-  border-top: 0;
-  font-size: 0.875rem;
-}
-
-.data-list--compact dt {
-  color: var(--text-muted);
-}
-
 .inline-list :is(dt, dd) {
   display: inline;
-}
-
-/* Long-form text: treatment and team pages */
-.article {
-  max-width: 48rem;
-  font-size: 1.125rem;
-  line-height: 2rem;
-}
-
-.article > * + * {
-  margin-top: 1.25rem;
-}
-
-.article h2 {
-  padding-top: 0.5rem;
-  font-size: 1.25rem;
-}
-
-.article ul {
-  padding-left: 1.5rem;
-  list-style: disc;
 }

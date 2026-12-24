@@ -60,6 +60,8 @@ h3 {
   font-family: var(--font-heading-stack);
   font-weight: 600;
   line-height: 1.25;
+  /* titles are never justified, even inside justified text */
+  text-align: left;
 }
 
 :focus-visible {
@@ -123,6 +125,16 @@ h3 {
 .copy--small {
   font-size: 0.875rem;
   line-height: 1.5rem;
+}
+
+/* Longer body text is justified, but only where lines are wide enough to stay even:
+   not on phones, and not in intros or the small text inside cards. Words are never split. */
+@media (min-width: 48rem) {
+  .copy:not(.copy--small),
+  .disclosure__body p,
+  .quote blockquote {
+    text-align: justify;
+  }
 }
 
 .accent-rule {

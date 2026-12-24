@@ -10,11 +10,7 @@ export function Footer() {
       <div className="wrap site-footer__grid">
         <section>
           <h2 className="site-footer__brand">{site.name}</h2>
-          <p>a company by {site.legalName}</p>
-        </section>
-        <section>
-          <h2>Contact Information</h2>
-          <Address />
+          <Address oneLine />
           <p>
             <PhoneLink />
           </p>
@@ -25,7 +21,7 @@ export function Footer() {
         </section>
         <nav aria-label="Footer">
           <h2>Explore</h2>
-          <ul>
+          <ul className="site-footer__links">
             {links.map((item) => (
               <li key={item.href}>
                 <Link href={item.href}>{item.label}</Link>
