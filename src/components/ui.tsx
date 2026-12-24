@@ -24,12 +24,12 @@ export function Section({
   );
 }
 
-// Booking is not wired up yet, so this button does nothing on purpose.
+// Booking is not built yet, so this goes to the under construction page.
 export function BookButton({ label = "Book now" }: { label?: string }) {
   return (
-    <button type="button" className="btn">
+    <Link href="/under-construction" className="btn">
       {label}
-    </button>
+    </Link>
   );
 }
 
