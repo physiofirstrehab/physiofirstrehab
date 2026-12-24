@@ -1,36 +1,33 @@
 import type { Metadata } from "next";
 import { Clock, MapPin, Phone } from "lucide-react";
-import { Address, OpeningHours, PhoneLink } from "@/components/ClinicInfo";
+import { Address, OpeningHours, Phones } from "@/components/ClinicInfo";
 import { BookingBand, PageHero, Section } from "@/components/ui";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact Us" };
 
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Contact us" intro="Find us on Cranbrook Road in Ilford, close to Gants Hill station." />
+      <PageHero eyebrow="See ways to contact us" title="Contact Us" intro="Please find us on the map below." />
       <Section>
         <div className="split split--aside-main">
           <div className="contact-list">
             <section className="stack copy">
               <h2>
-                <MapPin aria-hidden /> Address
+                <MapPin aria-hidden /> {site.legalName}
               </h2>
-              <p>{site.legalName}</p>
               <Address />
-            </section>
-            <section className="stack">
-              <h2>
-                <Phone aria-hidden /> Telephone
-              </h2>
-              <p>
-                <PhoneLink />
-              </p>
             </section>
             <section className="stack copy">
               <h2>
-                <Clock aria-hidden /> Opening hours
+                <Phone aria-hidden /> Telephone
+              </h2>
+              <Phones />
+            </section>
+            <section className="stack copy">
+              <h2>
+                <Clock aria-hidden /> Appointments
               </h2>
               <OpeningHours />
             </section>
@@ -38,7 +35,7 @@ export default function Contact() {
           <iframe title="Map showing 389 Cranbrook Road, Ilford" src={site.mapEmbed} loading="lazy" className="map-frame" />
         </div>
       </Section>
-      <BookingBand title="Ready to book?" />
+      <BookingBand />
     </>
   );
 }
